@@ -16,6 +16,7 @@ using namespace std;
 
 const double MAX_GRAMS = 1000000.0; // Input validation, not an array limit.
 const string DATA_FILE = "macro_data.txt";
+const string TEMP_FILE = DATA_FILE + ".tmp";
 
 struct Macros {
     double protein = 0;
@@ -241,7 +242,7 @@ bool readMacros(istream& in, Macros& macros) {
 }
 
 bool saveData() {
-    ofstream out(DATA_FILE);
+    ofstream out(TEMP_FILE);
     if (!out) {
         cerr << "Error: cannot open " << DATA_FILE << " for writing.\n";
         return false;
@@ -285,6 +286,11 @@ bool saveData() {
     out.close();
     if (!out) {
         cerr << "Error: could not finish saving " << DATA_FILE << ".\n";
+        return false;
+    }
+    remove(DATA_FILE.c_str());   // needed on Windows
+    if (rename(TEMP_FILE.c_str(), DATA_FILE.c_str()) != 0) {
+        cerr << "Error: could not replace " << DATA_FILE << ".\n";
         return false;
     }
     return true;
