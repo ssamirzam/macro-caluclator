@@ -1113,8 +1113,8 @@ void viewDates() {
 }
 
 void todayMenu() {
-    const string date = todayDate();
     while (true) {
+        const string date = todayDate();
         cout << "\n========== TODAY: " << date << " ==========\n"
              << "1. Products Menu\n"
              << "2. Meals Menu\n"
